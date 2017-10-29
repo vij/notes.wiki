@@ -1,10 +1,10 @@
-#imwrite
+# imwrite
 
-###函数原型
+### 函数原型
 
 bool imwrite(const string& filename, inputArray img, const vector<int>& params=vector<int>());
 
-###参数说明
+### 参数说明
 
 filename：文件名称，带后缀
 img：图像数据
