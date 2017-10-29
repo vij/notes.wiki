@@ -55,12 +55,5 @@ Mat imread(const string& filename, int falgs = 1);
 
 |参数                             |说明                          |
 |---------------------------------|-----------------------------|
-|filename                         |图像路径，windows支持的格式：<br>
-windows位图：bmp、dib<br>
-JPEG：jpeg、jpg、jpe<br>
-JPEG 2000：jp2<br>
-PNG：png<br>
-便携文件：pbm、pgm、ppm<br>
-Sun rasters光栅：sr、ras<br>
-TIFF：tiff、tif<br>|
-|flags                              |载入标识，指定颜色类型，默认为1，三色通道彩图，枚举类型|
+|filename                         |图像路径，windows支持的格式：<br>windows位图：bmp、dib<br>JPEG：jpeg、jpg、jpe<br>JPEG 2000：jp2<br>PNG：png<br>便携文件：pbm、pgm、ppm<br>Sun rasters光栅：sr、ras<br>TIFF：tiff、tif<br>|
+|flags                            |载入标识，指定颜色类型，默认为1，三色通道彩图，枚举类型|
