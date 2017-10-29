@@ -47,11 +47,11 @@ void imshow(const string& winname, InputArray mat);
 |winname                         |显示的窗口名称                |
 |mat                             |需要显示的图像                |
 
+<br><br>
 # imread
 
 ### 函数原型
 
-<br><br>
 Mat imread(const string& filename, int falgs = 1);
 
 ### 参数说明
