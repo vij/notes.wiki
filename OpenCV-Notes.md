@@ -78,6 +78,6 @@ Mat类型对象在相互赋值和拷贝时，只拷贝信息头，共享像素�
 |C/C++构造函数                   |int sz[3] = {2, 2, 2};<br>Mat m(3,sz,CV_8UC,Scalar::all(0));|指定维数，然后传递一个指向数组的指针，数组包含每个维度的尺寸|
 |为已存在的IplImage指针创建信息头 |IplImage* img = cvLoadImage("1.jpg", 1);<br>Mat m(img);|从IplImage*到Mat的转换|
 |利用Create函数                  |m.Create(4, 4, CV_8UC(2));   |该方法不能为矩阵设初值，只是在改变尺寸时重新为矩阵数据开辟内存|
-|Matlab式的初始化方式            |Mat m = Mat::eye(4, 4, CV_64F);<br>Mat m = Mat::ones(2, 2, CV_32F);<br>Mat m = Mat::zeros(3, 3, CV_8UC1);|4*4单位矩阵<br>2*2的全1矩阵<br>3*3的0矩阵|
+|Matlab式的初始化方式            |Mat m = Mat::eye(4, 4, CV_64F);<br>Mat m = Mat::ones(2, 2, CV_32F);<br>Mat m = Mat::zeros(3, 3, CV_8UC1);|4\*4单位矩阵<br>2\*2的全1矩阵<br>3\*3的0矩阵|
 |对小矩阵使用逗号分隔的初始化函数  |Mat m = (Mat_<double>(2, 2) << 1, 2, 3, 4);|只适用于小矩阵|
 |为已存在的对象创建新的信息头      |Mat m1 = m.row(1).clone();|使用clone或者coptTo函数，会完全复制矩阵，包括像素矩阵|
