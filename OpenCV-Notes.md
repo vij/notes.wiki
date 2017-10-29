@@ -12,6 +12,7 @@ bool imwrite(const string& filename, inputArray img, const vector<int>& params=v
 |img           |图像数据|
 |params        |为特定格式保存的参数编码，一般不需要填写|
 
+<br><br>
 # namedWindow
 
 ### 函数原型
@@ -33,6 +34,7 @@ void namedWindow(const steing & winname, int flags = WINDOW_AUTOSIZE);
 |WINDOW_AUTOSIZE                |自动调整大小适应图像，用户不能改变|
 |WINDOW_OPENGL                  |支持OpenGL                  |
 
+<br><br>
 # imshow
 
 ### 函数原型
@@ -49,6 +51,7 @@ void imshow(const string& winname, InputArray mat);
 
 ### 函数原型
 
+<br><br>
 Mat imread(const string& filename, int falgs = 1);
 
 ### 参数说明
