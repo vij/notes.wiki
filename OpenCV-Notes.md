@@ -100,3 +100,32 @@ void addWeighted(InputArray src1, double alpha, InputArray src2, double beta, do
 |gamma       |加到权重总和上的标量值                                   |
 |dst         |输出的数组，它和输入的两个数组具有相同的尺寸和通道数        |
 |dtype       |输出阵列的可选深度，默认值-1，当两个输入数组具有相同深度时，这个参数设置为-1，即等同于src1.depth()|
+
+<br><br>
+# split
+
+### 函数原型
+
+void split(const Mat& src, Mat* mvbegin);
+void split(InputArray m, OutputArrayOfArrays mv);
+
+### 参数说明
+
+|参数         |说明                               |
+|-------------|----------------------------------|
+|m或者src     |需要进行分离的多通道数组             |
+|mv或者mvbegin|函数的输出数组或者输出的vector容器   |
+
+<br><br>
+# merge
+
+### 函数原型
+void merge(const Mat* mv, size_tcount, OutputArray dst);
+void merge(InputArrayOfArrays mv, OutputArray dst);
+
+### 参数说明
+|参数     |说明                                                                           |
+|---------|------------------------------------------------------------------------------|
+|mv       |需要被合并的输入矩阵或者vector容器的阵列，这个参数中所有的矩阵必须有着一样的尺寸和深度|
+|count    |当mv为一个空白的C数组时，代表输入矩阵的个数，必须大于1                             |
+|dst      |输出矩阵，和mv[0]拥有一样的尺寸和深度，并且通道的数量是矩阵阵列中的通道的总数        |
