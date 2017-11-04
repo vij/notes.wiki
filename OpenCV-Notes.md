@@ -81,3 +81,22 @@ Mat类型对象在相互赋值和拷贝时，只拷贝信息头，共享像素�
 |Matlab式的初始化方式            |Mat m = Mat::eye(4, 4, CV_64F);<br>Mat m = Mat::ones(2, 2, CV_32F);<br>Mat m = Mat::zeros(3, 3, CV_8UC1);|4\*4单位矩阵<br>2\*2的全1矩阵<br>3\*3的0矩阵|
 |对小矩阵使用逗号分隔的初始化函数  |Mat m = (Mat_<double>(2, 2) << 1, 2, 3, 4);|只适用于小矩阵|
 |为已存在的对象创建新的信息头      |Mat m1 = m.row(1).clone();|使用clone或者coptTo函数，会完全复制矩阵，包括像素矩阵|
+
+<br><br>
+# addWeighted
+
+### 函数原型
+
+void addWeighted(InputArray src1, double alpha, InputArray src2, double beta, double gamma, OutputArraydst, int dtype= -1);
+
+### 参数说明
+
+|参数        |说明                                                   |
+|------------|------------------------------------------------------|
+|src1        |需要加权的第一个数组，常常填一个Mat                      |
+|alpha       |第一个数组的权重                                        |
+|src2        |需要加权的第二个数组，需要和第一个数组具有相同的尺寸和通道数|
+|beta        |第二个数组的权重                                        |
+|gamma       |加到权重总和上的标量值                                   |
+|dst         |输出的数组，它和输入的两个数组具有相同的尺寸和通道数        |
+|dtype       |输出阵列的可选深度，默认值-1，当两个输入数组具有相同深度时，这个参数设置为-1，即等同于src1.depth()|
