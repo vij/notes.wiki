@@ -1,5 +1,7 @@
 # imwrite
 
+将图像数据写到文件
+
 ### 函数原型
 
 bool imwrite(const string& filename, inputArray img, const vector<int>& params=vector<int>());
@@ -14,6 +16,8 @@ bool imwrite(const string& filename, inputArray img, const vector<int>& params=v
 
 <br><br>
 # namedWindow
+
+命名并创建一个窗口，如果winname为已有窗口名，则此函数不会做任何事情
 
 ### 函数原型
 
@@ -37,6 +41,8 @@ void namedWindow(const steing & winname, int flags = WINDOW_AUTOSIZE);
 <br><br>
 # imshow
 
+展示图像到指定窗口名的窗口中
+
 ### 函数原型
 
 void imshow(const string& winname, InputArray mat);
@@ -49,6 +55,8 @@ void imshow(const string& winname, InputArray mat);
 
 <br><br>
 # imread
+
+从文件读入一幅图像到内存
 
 ### 函数原型
 
@@ -85,6 +93,8 @@ Mat类型对象在相互赋值和拷贝时，只拷贝信息头，共享像素�
 <br><br>
 # addWeighted
 
+将两幅图像进行线性混合
+
 ### 函数原型
 
 void addWeighted(InputArray src1, double alpha, InputArray src2, double beta, double gamma, OutputArraydst, int dtype= -1);
@@ -104,6 +114,8 @@ void addWeighted(InputArray src1, double alpha, InputArray src2, double beta, do
 <br><br>
 # split
 
+将图像进行多通道分离
+
 ### 函数原型
 
 void split(const Mat& src, Mat* mvbegin);
@@ -119,6 +131,8 @@ void split(InputArray m, OutputArrayOfArrays mv);
 <br><br>
 # merge
 
+将多图像数据进行合并
+
 ### 函数原型
 void merge(const Mat* mv, size_tcount, OutputArray dst);
 void merge(InputArrayOfArrays mv, OutputArray dst);
@@ -129,3 +143,105 @@ void merge(InputArrayOfArrays mv, OutputArray dst);
 |mv       |需要被合并的输入矩阵或者vector容器的阵列，这个参数中所有的矩阵必须有着一样的尺寸和深度|
 |count    |当mv为一个空白的C数组时，代表输入矩阵的个数，必须大于1                             |
 |dst      |输出矩阵，和mv[0]拥有一样的尺寸和深度，并且通道的数量是矩阵阵列中的通道的总数        |
+
+<br><br>
+# dft
+
+对一维或二维浮点数数组进行正向或者反向傅里叶变换
+
+### 函数原型
+
+void dft(InputArray src, OutputArray dst, int flags = 0, int nonzeroRows = 0);
+
+### 参数说明
+|参数       |说明                                               |
+|-----------|--------------------------------------------------|
+|src        |输入矩阵，可以为实数或者虚数                         |
+|dst        |输出矩阵，尺寸和类型取决于标识符，也就是第三个参数flags|
+|flags      |转换的标识符，默认值0，取值可以为下表中的结合         |
+|nonzeroRows|默认值0，当非0时，函数会假设只有输入矩阵的第一个非零行包含非零元素，或只有输出矩阵的第一个非零行包含非零元素，这样的话，函数就可以对其他行进行更高效的处理，以节省时间开销|
+
+### flags取值
+|标识符               |意义                                                          |
+|--------------------|--------------------------------------------------------------|
+|DFT_INVERSE         |用一维或二维逆变换代替默认的正向变换                             |
+|DFT_SCALE           |缩放比例标识符，输出的结果都会以1/N进行缩放，通常会结合DFT_INVERSE一起使用|
+|DFT_ROWS            |对输入矩阵每行进行正向或反向变换，此标识符可以在处理多种矢量的时候用于减小资源开销，这些处理常常是三维或高维变换等复杂操作|
+|DFT_COMPLEX_OUTPUT  |进行一维或二维实数矩阵正变换，这样的结果虽然是复数阵列，但拥有复数的共轭对称性，所以可以被写成一个拥有同样尺寸的实数阵列|
+|DFT_REAL_OUTPUT     |进行一维或二维复数数组反变换，这样的结果通常是一个大小相同的复矩阵，如果输入的矩阵有复数的共轭对称性，便会输出实矩阵|
+
+<br><br>
+# getOptimalDFTSize
+
+函数返回给定向量尺寸的傅里叶最优尺寸大小，为了提高离散傅里叶变换的运行速度，需要扩充图像，而具体扩充多少，就由这个函数来计算得到
+
+### 函数原型
+
+int getOptimalDFTSize(int vecsize);
+
+此函数的唯一一个参数为int型的vecsize，向量尺寸，即图片的rows、cols。
+
+<br><br>
+# copyMakeBorder
+
+扩充图像边界
+
+void copyMakeBorder(InputArray src, OutputArray dst, int top, int bottom, int left, int right, int borderType, const Scalar& value = Scalar());
+
+### 参数说明
+
+|参数         |说明                                                               |
+|-------------|------------------------------------------------------------------|
+|src          |输入图像，填Mat类的对象即可                                         |
+|dst          |输出图像，须和src有一样的尺寸和类型，且size应该为Size(src.clos+left+right, src.rows+top+bottom)|
+|top/bottom/left/right|在src的四个方向上扩充多少像素                               |
+|borderType   |边界类型，常见取值为BORDER_CONSTANT，可参考borderInterpolate获得更多的细节|
+|value        |默认值Scalar()，可以理解为默认值0，当borderType为BORDER_CONSTANT时，这个参数表示边界值|
+
+<br><br>
+# magnitude
+
+计算二维矢量的幅值
+
+### 函数原型
+
+void magnitude(InputArray x, InputArray y, OutputArray magnitude);
+
+### 参数说明
+|参数     |说明                             |
+|---------|--------------------------------|
+|x        |表示矢量的浮点型X坐标值，也就是实部|
+|y        |表示矢量的浮点型Y坐标值，也就是虚部|
+|magnitude|输出的幅值，与x有同样的尺寸和类型  |
+
+<br><br>
+# log
+
+计算每个数组元素绝对值的自然对数
+
+### 函数原型
+
+void log(InputArray src, OutputArray dst);
+
+第一个参数为输入图像，第二个参数为得到的对数值
+
+<br><br>
+# normalize
+
+进行矩阵归一化
+
+### 函数原型
+
+void normalize(InputArray src, OutputArray dst, double alpha = 1, double beta = 0, int norm_type = NORM_L2, int dtype = -1, InputArray mask = noArray());
+
+### 参数说明
+
+|参数      |说明                                                        |
+|----------|-----------------------------------------------------------|
+|src       |输入图像，Mat类对象即可                                      |
+|dst       |输出结果，src有一样的尺寸和类型                               |
+|alpha     |归一化后的最大值，默认值1                                    |
+|beta      |归一化后的最大值，默认值0                                    |
+|norm_type |归一化类型，默认值NORM_L2|
+|dtype     |默认值-1，当此参数取负值时，输出矩阵和src有同样的类型，否则，和src有同样的通道数，且此时图像深度为CV_MAT_DEPTH(dtype)|
+|mask      |可选的操作掩膜，有默认值noArray()|
