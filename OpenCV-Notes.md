@@ -245,3 +245,35 @@ void normalize(InputArray src, OutputArray dst, double alpha = 1, double beta = 
 |norm_type |归一化类型，默认值NORM_L2|
 |dtype     |默认值-1，当此参数取负值时，输出矩阵和src有同样的类型，否则，和src有同样的通道数，且此时图像深度为CV_MAT_DEPTH(dtype)|
 |mask      |可选的操作掩膜，有默认值noArray()|
+
+<br><br>
+# FileStorage
+
+OpenCV中XML和YAML文件的存储类，封装了所有相关信息，它是OpenCV从文件中读取数据或向文件中写数据时必须要使用的一个类。
+
+### 操作步骤
+
+* 实例化一个FileStorage类的对象，并打开要进行操作的文件
+* 使用<<操作符进行文件的写操作，使用>>操作符进行文件的读操作，类似c++的文件输入输出流
+* 使用FileStorage::release()函数析构掉FileStorage对象，同时关闭文件
+
+### 构造函数
+
+此函数的构造函数有两个重载：
+
+FileStorage::FileStorage();
+FileStorage::FileStorage(const string& source, int flags, const string& encoding = string());
+
+对于第一种，可以使用成员函数open来打开文件，例如:
+
+FileStorage fs;
+fs.open("abc.xml", FileStorage::WRITE);
+
+对于第二种，可直接打开文件，示例:
+
+FileStorage fs("abc.xml", FileStorage::WRITE);
+
+### 输入和输出
+
+可直接使用<<进行写操作，使用>>进行读操作，需要注意，对于vector结构的输入和输出，要在第一个元素前加上"["，在最后一个元素后加上"]"，
+对于map结构的操作，对应的符号为"{"和"}"。
