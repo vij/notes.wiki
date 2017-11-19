@@ -277,3 +277,41 @@ FileStorage fs("abc.xml", FileStorage::WRITE);
 
 可直接使用<<进行写操作，使用>>进行读操作，需要注意，对于vector结构的输入和输出，要在第一个元素前加上"["，在最后一个元素后加上"]"，
 对于map结构的操作，对应的符号为"{"和"}"。
+
+<br><br>
+# 线性滤波
+
+### 方框滤波(box filter)
+
+##### 函数原型
+
+void boxFilter(InputArray src, OutputArray dst, int ddepth, Size ksize, Point anchor = Point(-1, -1), boolnormalize = true, int borderType = BORDER_DEFAULT);
+
+##### 参数说明
+
+|参数         |说明                                                   |
+|-------------|------------------------------------------------------|
+|src          |输入图像，该函数对通道独立处理，可以处理任意通道的图像，但是深度需要是CV_8U、CV_16U、CV_16S、CV_32F、CV_64F之一|
+|dst          |输出图像，需要和源图片有一样的尺寸和类型                  |
+|ddepth       |输出图像的深度，-1代表使用源图的深度                     |
+|ksize        |内核的大小，一般用Size(w, h)来表示内核的大小，w为像素宽度，h为像素高度|
+|anchor       |锚点（即被平滑的点），如果坐标为负值，表示取核的中心为锚点  |
+|normalize    |表示内核是否被其区域归一化了                             |
+|borderType   |推断图像外部像素的某边界模式，一般采取默认值               |
+
+### 高斯滤波
+
+##### 函数原型
+
+void GaussianBlur(InputArray src, outputArray dst, Size ksize, double sigmaX, double sigmaY = 0, int borderType = BORDER_DEFAULT);
+
+##### 参数说明
+
+|参数         |说明                                                         |
+|-------------|------------------------------------------------------------|
+|src          |输入图像，深度需要是CV_8U、CV_16U、CV_16S、CV_32F、CV_64F之一  |
+|dst          |输出图像，需要和源图有一样的尺寸和类型                          |
+|ksize        |高斯内核大小，其中ksize.width和ksize.height可以不同，但是必须为正奇数或零，由sigma计算而来|
+|sigmaX       |高斯函数在X方向的标准偏差                                      |
+|sigmaY       |高斯函数在Y方向的标准偏差，若为0，则等于sigmaX，若sigmaX和sigmaY都为0，则由ksize.width和ksize.height计算而来|
+|borderType   |推断图像外部像素的某边界模式，一般采取默认值|
