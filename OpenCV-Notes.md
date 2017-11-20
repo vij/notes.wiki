@@ -281,7 +281,7 @@ FileStorage fs("abc.xml", FileStorage::WRITE);
 <br><br>
 # 线性滤波
 
-### 方框滤波(box filter)
+### 方框滤波
 
 ##### 函数原型
 
@@ -314,4 +314,38 @@ void GaussianBlur(InputArray src, outputArray dst, Size ksize, double sigmaX, do
 |ksize        |高斯内核大小，其中ksize.width和ksize.height可以不同，但是必须为正奇数或零，由sigma计算而来|
 |sigmaX       |高斯函数在X方向的标准偏差                                      |
 |sigmaY       |高斯函数在Y方向的标准偏差，若为0，则等于sigmaX，若sigmaX和sigmaY都为0，则由ksize.width和ksize.height计算而来|
-|borderType   |推断图像外部像素的某边界模式，一般采取默认值|
+|borderType   |推断图像外部像素的某边界模式，一般采取默认值                     |
+
+<br><br>
+# 非线性滤波
+
+### 中值滤波
+
+##### 函数原型
+
+void medianBlur(InputArray src, OuputArray dst, int ksize);
+
+##### 参数说明
+
+|参数    |说明                                          |
+|--------|---------------------------------------------|
+|src     |输入图像，填1、3或4通道的Mat类型图像，当ksize为3或者5的时候，图像深度需为CV_8U、CV_16U、CV_32F之一，对于较大孔径尺寸图片，只能是CV_8U|
+|dst     |输出图像，需要和src有一样的尺寸和类型           |
+|ksize   |孔径的线性尺寸，必须是大于1的奇数               |
+
+### 双边滤波
+
+##### 函数原型
+
+void bilateralFilter(InputArray src, OutputArray dst, int d, double sigmaColor, double sigmaSpace, int borderType=BORDER_DEFAULT);
+
+##### 参数说明
+
+|参数      |说明                                          |
+|----------|---------------------------------------------|
+|src       |输入图像，需要8位或浮点型单通道、三通道图像      |
+|dst       |输出图像，需要和src有一样的尺寸和类型           |
+|d         |过滤过程中每个像素邻域的直径，若为非正数，则会从sigmaSpace来计算得到|
+|sigmaColor|颜色空间滤波器的sigma值，值越大，表明该像素邻域内有越宽广的颜色会被混合到一起，产生较大的半相等颜色区域|
+|sigmaSpace|坐标空间中滤波器的sigma值，值越大，越远的像素会相互影响，从而使更大的区域中足够相似的颜色获取相同的颜色|
+|borderType|推断图像外部像素的某种边界模式，默认值BORDER_DEFAULT|
