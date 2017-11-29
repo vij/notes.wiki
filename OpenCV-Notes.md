@@ -349,3 +349,84 @@ void bilateralFilter(InputArray src, OutputArray dst, int d, double sigmaColor, 
 |sigmaColor|颜色空间滤波器的sigma值，值越大，表明该像素邻域内有越宽广的颜色会被混合到一起，产生较大的半相等颜色区域|
 |sigmaSpace|坐标空间中滤波器的sigma值，值越大，越远的像素会相互影响，从而使更大的区域中足够相似的颜色获取相同的颜色|
 |borderType|推断图像外部像素的某种边界模式，默认值BORDER_DEFAULT|
+
+<br><br>
+# 膨胀与腐蚀
+
+### 膨胀
+
+##### 函数原型(腐蚀类似，erode())
+
+void dilate(InputArray src, OutputArray dst, InputArray kernel, Point anchor = Point(-1, -1), int iterations = 1, int borderType = BORDER_CONSTANT, const Scalar& borderValue = morphologyDefaultBorderValue());
+
+##### 参数说明
+
+|参数      |说明                                                        |
+|----------|-----------------------------------------------------------|
+|src       |输入图像，任意通道数，但深度应为CV_8U、CV_16U、CV_16S、CV_32F、CV_64F之一|
+|dst       |输出图像，需要和原图片有一样的尺寸和类型                       |
+|kernel    |膨胀操作的核，当为NULL时，表示使用参考点位于中心的3*3的核       |
+|anchor    |锚的位置，默认值(-1, -1)，表示锚位于中心                      |
+|iterations|迭代使用erode()函数的次数，默认值为1                          |
+|borderType|用于推断图像外部像素的某种边界模式，默认值BORDER_DEFAULT       |
+|borderValue|当边界为常数时的边界值，一般不用管                           |
+
+<br><br>
+# 形态学滤波
+
+### 核心函数
+
+void morphologyEx(InputArray src, OutputArray dst, int op, InputArray kernel, Point tanchor = Point(-1, -1), int iterations = 1, int borderType = BORDER_CONsTANT, const Scalar& borderValue = morphologyDefaultBorderValue());
+
+### 参数说明
+
+|参数          |说明                                                         |
+|--------------|------------------------------------------------------------|
+|src           |输入图像，位深需要CV_8U、CV_16U、CV_16S、CV_32F、CV_64F之一    |
+|dst           |输出图像，需要和源图有一样的尺寸和类型                          |
+|op            |形态学运算的类型                                              |
+|kernel        |形态学运算的内核，若为NULL，表示参考点位于中心的3*3核            |
+|anchor        |锚的位置，默认值(-1, -1)，表示锚位于中心                       |
+|iterations    |迭代使用函数的次数，默认值为1                                  |
+|borderType    |推断图像外部像素的某种边界模式                                 |
+|borderValue   |当边界为常数时的边界值，一般不去管它                            |
+
+<br><br>
+#漫水填充
+
+### 函数原型
+
+int floodFill(InputArray image, Point seedPoint, Scalar newVal, Rect* rect = 0, Scalar loDiff = Scalar(), Scalar upDiff = Scalar(), int flags = 4);
+
+int floodFill(InputArray image, InputOutputArray mask, Point seedPoint, Scalar newVal, Rect* rect = 0, Scalar loDiff = Scalar(), Scalar upDiff = Scalar(), int flags = 4);
+
+### 参数说明
+
+|参数      |说明                                                                   |
+|----------|----------------------------------------------------------------------|
+|image     |输入/输出1或3通道图像，8位或浮点图像                                     |
+|mask      |操作掩码，单通道8位长宽都比image大两个像素点的图像                        |
+|seedPoint |漫水填充算法的起始点                                                    |
+|newVal    |像素点被染色的值，即在重绘区域像素的新值                                  |
+|rect      |默认0，设置floodFill函数将要重绘区域的最小边界矩形区域                    |
+|loDiff    |当前观察像素值与其部件邻域像素值或待加入该部件的种子像素之间的亮度或颜色之负差的最大值|
+|upDiff    |当前观察像素值与其部件邻域像素值或待加入该部件的种子像素之间的亮度或颜色之正差的最大值|
+|flags     |操作标识符，包含三部分                                                   |
+
+<br><br>
+# resieze
+
+### 函数原型
+
+void resize(InputArray src, OutputArray dst, Size dsize, double fx = 0, double fy = 0, int interpolation = INTER_LINEAR);
+
+### 参数说明
+
+|参数       |说明                                                                     |
+|-----------|------------------------------------------------------------------------|
+|src        |输入图像，填Mat类型对象即可                                               |
+|dst        |输出图像，当其非零时，有着dsize的尺寸，或者由src.size()计算出来             |
+|dsize      |输出图像的大小，如果为零，则计算为 dsize = Size(round(fx * src.cols), round(fy * src.rows)),其中dsize，fx，fy不能为0|
+|fx         |沿水平轴的缩放系数，默认值0，当为0时，计算为(double)dsize.width / src.cols|
+|fy         |沿垂直轴的缩放系数，默认值0，当为0时，计算为(double)dsize.height/ src.rows|
+|interpolation|指定插值方式，默认值为INTER_LINEAR，即线性插值                          |
