@@ -456,3 +456,23 @@ void findContours(InputOutputArray image, OuputArrayOfArrays contours, OutputArr
 |mode       |轮廓的检索模式                                                    |
 |method     |轮廓的近似办法                                                    |
 |offset     |每个轮廓点的可选偏移量                                             |
+
+### drawContours
+
+##### 函数原型
+
+void drawContours(InputOutputArray image, InputArrayOfArrays contours, int contourIdx, const Scalar& color, int thickness = 1, int lineType = 8, InputArray hierarchy = noArray(), int maxLevel = INT_MAX, Point lffset = Point());
+
+##### 参数说明
+
+|参数        |说明                                                              |
+|------------|-----------------------------------------------------------------|
+|image       |目标图像                                                          |
+|contours    |所有的输入轮廓，每个轮廓存储为一个点向量，即point类型的vector         |
+|contourIdx  |轮廓绘制的指示变量，如果为负值，则绘制所有轮廓                       |
+|color       |轮廓的颜色                                                        |
+|tickness    |轮廓线条的粗细度，默认值1，如果为负值，便会绘制在轮廓的内部           |
+|lineType    |线条的类型，默认值8                                                |
+|hierarchy   |可选的层次结构信息，默认值noArray()                                 |
+|maxLevel    |用于绘制轮廓的最大等级，默认值INT_MAX                               |
+|offset      |可选的轮廓偏移参数，用指定的offset = (dx, dy)偏移需要绘制的轮廓       |
