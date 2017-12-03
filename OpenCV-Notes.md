@@ -430,3 +430,29 @@ void resize(InputArray src, OutputArray dst, Size dsize, double fx = 0, double f
 |fx         |沿水平轴的缩放系数，默认值0，当为0时，计算为(double)dsize.width / src.cols|
 |fy         |沿垂直轴的缩放系数，默认值0，当为0时，计算为(double)dsize.height/ src.rows|
 |interpolation|指定插值方式，默认值为INTER_LINEAR，即线性插值                          |
+
+<br><br>
+# 边缘检测
+
+### 边缘检测的一般步骤
+
+* 滤波
+* 增强
+* 检测
+
+### findContours
+
+##### 函数原型
+
+void findContours(InputOutputArray image, OuputArrayOfArrays contours, OutputArray hierarchy, int mode, int method, Point offset = Point());
+
+##### 参数说明
+
+|参数       |说明                                                              |
+|-----------|-----------------------------------------------------------------|
+|image      |源图像，二值图，可以用compare()、inrange()、threshold()、adaptivethreshold()、canny()函数由灰度图或者彩图创建，此函数会在提取图像轮廓的同时修改图像的内容|
+|contours   |检测到的轮廓、运算后的结果存在这里，每个轮廓存储为一个点向量，即用Point类型vector表示|
+|hierarchy  |可选输出向量，包含图像的拓扑信息，其作为轮廓数量的表示，包含了许多元素，如果没有对应项，对应的hierarchy[i]值设置为负数|
+|mode       |轮廓的检索模式                                                    |
+|method     |轮廓的近似办法                                                    |
+|offset     |每个轮廓点的可选偏移量                                             |
